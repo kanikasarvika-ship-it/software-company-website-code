@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS and JavaScript Animation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: #f0f4f8;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        /* Animation object */
+        .box {
+            width: 100px;
+            height: 100px;
+            background: royalblue;
+            margin: 40px auto;
+            border-radius: 12px;
+
+            /* CSS animation properties */
+            animation-duration: 1s;
+            animation-timing-function: ease-in-out;
+            animation-fill-mode: both;
+        }
+
+        /* Animation effect */
+        .animate {
+            animation-name: moveBox;
+        }
+
+        @keyframes moveBox {
+            0% {
+                transform: translateX(0) rotate(0deg);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: translateX(120px) rotate(180deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateX(0) rotate(360deg);
+                opacity: 1;
+            }
+        }
+
+        button {
+            padding: 12px 24px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Interactive CSS Animation</h2>
+
+    <div class="box" id="box"></div>
+
+    <button onclick="startAnimation()">
+        Start Animation
+    </button>
+
+    <br><br>
+
+    <input
+        type="text"
+        id="userInput"
+        placeholder="Type something..."
+    >
+
+    <script>
+        const box = document.getElementById("box");
+
+        // Trigger animation using JavaScript
+        function startAnimation() {
+
+            // Remove animation class
+            box.classList.remove("animate");
+
+            // Restart animation
+            void box.offsetWidth;
+
+            // Add animation class
+            box.classList.add("animate");
+        }
+
+        // Trigger animation when user enters text
+        document.getElementById("userInput")
+            .addEventListener("input", function() {
+
+                if (this.value.length > 0) {
+                    startAnimation();
+                }
+
+            });
+
+        // Listen for an event from another service
+        document.addEventListener("serviceEvent", function() {
+            startAnimation();
+        });
+    </script>
+
+</body>
+</html>
